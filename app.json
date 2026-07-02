@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "YT Gist",
+    "slug": "yt-gist",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#0f0f14"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ytgist.app"
+    },
+    "android": {
+      "package": "com.ytgist.app",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": ["expo-secure-store"]
+  }
+}
