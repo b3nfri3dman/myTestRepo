@@ -1,0 +1,16 @@
+{
+  "organizationId": 999999,
+  "period": "30d",
+  "dailyConsumption": [
+    { "date": "2026-06-07", "credits": 120 },
+    { "date": "2026-06-08", "credits": 95 },
+    { "date": "2026-06-09", "credits": 143 },
+    { "date": "2026-06-10", "credits": 88 },
+    { "date": "2026-06-11", "credits": 201 },
+    { "date": "2026-06-12", "credits": 175 },
+    { "date": "2026-06-13", "credits": 60 },
+    { "date": "2026-06-14", "credits": 132 },
+    { "date": "2026-06-15", "credits": 158 },
+    { "date": "2026-06-16", "credits": 240 }
+  ]
+}

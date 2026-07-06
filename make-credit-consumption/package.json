@@ -1,0 +1,14 @@
+{
+  "name": "make-credit-consumption",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scrape Make.com credit consumption for the last 30 days via the web UI (Playwright) and analyze it",
+  "main": "make_credit_consumption.js",
+  "scripts": {
+    "start": "node make_credit_consumption.js",
+    "selftest": "node make_credit_consumption.js --selftest"
+  },
+  "dependencies": {
+    "playwright": "^1.56.1"
+  }
+}
