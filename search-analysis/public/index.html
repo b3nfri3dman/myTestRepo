@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Listening — autocomplete analysis</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Search Listening</h1>
+        <p class="tagline">What people ask search engines about your keyword — questions, prepositions, comparisons &amp; A–Z</p>
+      </div>
+    </div>
+    <button id="theme-toggle" class="ghost-btn" type="button" title="Toggle light/dark">◐</button>
+  </header>
+
+  <section class="search-panel">
+    <form id="search-form" autocomplete="off">
+      <input id="keyword" type="text" placeholder="Enter a keyword, brand or topic — e.g. coffee" maxlength="100" required>
+      <select id="source" title="Suggestion source">
+        <option value="google" selected>Google</option>
+        <option value="youtube">YouTube</option>
+        <option value="bing">Bing</option>
+        <option value="duckduckgo">DuckDuckGo</option>
+        <option value="demo">Demo data</option>
+      </select>
+      <select id="lang" title="Language">
+        <option value="en" selected>English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+        <option value="nl">Nederlands</option>
+        <option value="ja">日本語</option>
+      </select>
+      <select id="country" title="Country">
+        <option value="us" selected>United States</option>
+        <option value="gb">United Kingdom</option>
+        <option value="ca">Canada</option>
+        <option value="au">Australia</option>
+        <option value="in">India</option>
+        <option value="de">Germany</option>
+        <option value="fr">France</option>
+        <option value="es">Spain</option>
+        <option value="br">Brazil</option>
+      </select>
+      <button type="submit" class="primary-btn" id="analyze-btn">Analyze</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <main id="report" hidden>
+    <section class="stat-row" id="stat-row" aria-label="Result totals"></section>
+
+    <nav class="tabs" id="tabs" role="tablist">
+      <button role="tab" data-tab="questions" aria-selected="true">Questions</button>
+      <button role="tab" data-tab="prepositions" aria-selected="false">Prepositions</button>
+      <button role="tab" data-tab="comparisons" aria-selected="false">Comparisons</button>
+      <button role="tab" data-tab="alphabeticals" aria-selected="false">Alphabeticals</button>
+      <button role="tab" data-tab="related" aria-selected="false">Related</button>
+      <button role="tab" data-tab="prompts" aria-selected="false">AI Prompts</button>
+    </nav>
+
+    <section class="toolbar" id="toolbar">
+      <div class="view-toggle" id="view-toggle" role="group" aria-label="View">
+        <button data-view="wheel" aria-pressed="true">Wheel</button>
+        <button data-view="list" aria-pressed="false">List</button>
+      </div>
+      <input id="filter" type="search" placeholder="Filter suggestions…">
+      <span class="spacer"></span>
+      <button class="ghost-btn" id="copy-tab">Copy tab</button>
+      <button class="ghost-btn" id="export-csv">Export CSV (all)</button>
+      <button class="ghost-btn" id="save-svg">Save wheel SVG</button>
+    </section>
+
+    <section id="legend" class="legend" aria-hidden="false">
+      <span class="legend-title">Autocomplete rank</span>
+      <span class="legend-ramp" id="legend-ramp"></span>
+      <span class="legend-ends"><em>1 · top suggestion (dark)</em><em>10+ (light)</em></span>
+    </section>
+
+    <section id="viz" class="viz-root"></section>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <footer class="foot">
+    <p>Suggestions come straight from each engine's autocomplete API — a live sample of real searches. Demo mode generates illustrative data offline.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
